@@ -76,10 +76,9 @@ export default function Profile() {
         <h2 className="text-2xl font-bold text-gray-700 px-2">Your Recent Posts</h2>
         
         {postsLoading ? (
-          <div className="flex justify-center p-12">
-            <Spinner size="lg" label="Loading your posts..." />
-          </div>
+          <LoadingScreen />
         ) : userPosts?.posts?.length > 0 ? (
+
           <div className="flex flex-col items-center gap-6">
             {userPosts.posts.map((post) => (
               <div key={post.id} className="w-full max-w-2xl">
